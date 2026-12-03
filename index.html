@@ -323,6 +323,14 @@ body{max-width:1240px;padding:28px 36px 64px}a{color:inherit}button{text-align:l
 .topbar .filter-btn.active { border-color: #000; }
 .skip:focus { z-index: 11; }
 #shortlist, .card[id] { scroll-margin-top: 150px; }
+
+.trip-menu { position: relative; }
+.trip-menu summary { font-size: 12px; font-weight: 700; cursor: pointer; padding: 7px 10px; border: 1px solid #000; list-style: none; }
+.trip-menu summary::-webkit-details-marker { display: none; }
+.topbar .trip-menu .filter-bar { position: absolute; right: 0; top: 100%; width: min(260px, 85vw); display: grid; background: #fff; border: 1px solid #000; padding: 6px; }
+.trip-menu:not([open]) .filter-bar { display: none; }
+.hotel-tab { display: block; padding: 7px 8px; font-size: 11px; font-weight: 700; }
+#booked-hotels { scroll-margin-top: 64px; }
 </style>
 </head>
 <body class="lang-en"><a class="skip" href="#shortlist"><span class="en" lang="en">Skip to places</span><span class="zh" lang="zh-Hans">跳到景点清单</span></a>
@@ -333,7 +341,10 @@ body{max-width:1240px;padding:28px 36px 64px}a{color:inherit}button{text-align:l
       <button type="button" class="lang-btn" id="btn-zh" onclick="setLang('zh')">中文</button>
     </div>
 
-    <div class="filter-bar">
+    <details class="trip-menu">
+      <summary><span aria-hidden="true">☰</span> <span class="en">Menu</span><span class="zh">菜单</span></summary>
+      <div class="filter-bar">
+      <a class="hotel-tab" href="#booked-hotels"><span class="en">Booked Hotels</span><span class="zh">已预订酒店</span></a>
       <button type="button" class="filter-btn active" data-filter="all" onclick="filterCards('all', this)">
         <span class="en">All (28)</span><span class="zh">全部 (28)</span>
       </button>
@@ -351,6 +362,7 @@ body{max-width:1240px;padding:28px 36px 64px}a{color:inherit}button{text-align:l
 <button type="button" class="filter-btn" data-filter="fashion" onclick="filterCards('fashion', this)"><span class="en">Fashion</span><span class="zh" lang="zh-Hans">时装</span></button>
       <button type="button" class="filter-btn" data-filter="games" onclick="filterCards('games', this)"><span class="en">Arcades &amp; Games</span><span class="zh" lang="zh-Hans">街机与游戏</span></button>
     </div>
+    </details>
   </div>
 
   <header><div class="trip-number" aria-hidden="true">DEC 2026</div>
@@ -368,7 +380,7 @@ body{max-width:1240px;padding:28px 36px 64px}a{color:inherit}button{text-align:l
     </p>
   </header>
 
-  <div class="section-label">
+  <div class="section-label" id="booked-hotels">
     <span class="en">Booked Hotels</span>
     <span class="zh">已预订酒店</span>
   </div>
@@ -726,6 +738,7 @@ body{max-width:1240px;padding:28px 36px 64px}a{color:inherit}button{text-align:l
       }
     });
     document.getElementById('result-count').textContent = document.querySelectorAll('.card:not(.hidden)').length + ' / ' + document.querySelectorAll('.card').length;
+    document.querySelector('.trip-menu').open = false;
     document.getElementById('shortlist').scrollIntoView({ block: 'start' });
   }
 
@@ -741,6 +754,9 @@ body{max-width:1240px;padding:28px 36px 64px}a{color:inherit}button{text-align:l
   }
 document.querySelectorAll('.filter-btn,.lang-btn').forEach(b => b.setAttribute('aria-pressed', b.classList.contains('active')));
   try { setLang(localStorage.getItem('fukuoka-language') || 'en'); } catch(e) { setLang('en'); }
+  document.querySelector('.hotel-tab').addEventListener('click', () => {
+    document.querySelector('.trip-menu').open = false;
+  });
 </script>
 </body>
 </html>
