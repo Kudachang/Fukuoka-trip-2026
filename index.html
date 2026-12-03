@@ -294,6 +294,11 @@ body{max-width:1240px;padding:28px 36px 64px}a{color:inherit}button{text-align:l
 @media print{.topbar,.skip{display:none}.card.hidden{display:grid}.card{break-inside:avoid}.photo-grid figure img{max-height:200px}a{text-decoration:none}body{padding:0}footer{font-size:10px}}
 
 .hotel-photo{margin-top:20px}.hotel-photo img{display:block;width:100%;height:260px;object-fit:cover;object-position:center 70%;border:0;background:#fff}.hotel-box:first-child .hotel-photo img{object-position:center 77%}@media(max-width:679px){.hotel-photo img{height:230px}}
+
+/* Clear section markers in both languages. */
+.section-label,.list-heading h2{font-size:24px;font-weight:700;line-height:1.3;letter-spacing:-.02em;position:relative;padding-left:26px}
+.section-label::before,.list-heading h2::before{content:"";position:absolute;left:0;top:.42em;width:12px;height:12px;background:#000}
+@media(max-width:679px){.section-label,.list-heading h2{font-size:22px;padding-left:24px}.section-label::before,.list-heading h2::before{width:11px;height:11px}}
 </style>
 </head>
 <body class="lang-en"><a class="skip" href="#shortlist"><span class="en" lang="en">Skip to places</span><span class="zh" lang="zh-Hans">跳到景点清单</span></a>
