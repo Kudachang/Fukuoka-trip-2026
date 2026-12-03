@@ -303,6 +303,26 @@ body{max-width:1240px;padding:28px 36px 64px}a{color:inherit}button{text-align:l
 .dining{margin-top:40px;padding-top:30px;border-top:1px solid #000}.dining-intro{max-width:700px;color:#555;margin-bottom:24px}.dining-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 32px}.dining-card{border-top:1px solid #000;padding:24px 0 28px;min-width:0}.dining-tag{font-size:11px;color:#555;font-weight:700;letter-spacing:.04em;margin-bottom:12px}.dining-card h3{font-size:24px;line-height:1.25;letter-spacing:-.025em;margin-bottom:12px}.dining-price{font-size:15px;font-weight:700;margin-bottom:12px}.dining-card>p:not(.dining-tag):not(.dining-price){font-size:14px;line-height:1.65;margin-bottom:12px}.dining-note,.dining-footnote{color:#555}.dining-links{display:flex;flex-wrap:wrap;gap:12px 20px;font-size:12px;font-weight:700;text-underline-offset:3px}.dining-footnote{font-size:12px;line-height:1.6;margin-top:8px}@media(max-width:679px){.dining-grid{grid-template-columns:1fr}.dining-card h3{font-size:22px}}
 .creative-card{grid-template-columns:minmax(0,1fr)}.creative-card .card-rec{max-width:650px}.creative-links{display:flex;flex-wrap:wrap;gap:12px 20px;font-size:12px;font-weight:700}
 .iwataya-floors{padding-left:1.25em;margin-top:10px}.iwataya-floors li+li{margin-top:6px}
+
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: #fff;
+  padding-block: 6px;
+  gap: 4px 12px;
+}
+.topbar .filter-bar { gap: 0 6px; }
+.topbar button {
+  min-height: 32px;
+  padding: 4px 8px;
+  font-size: 11px;
+  letter-spacing: 0;
+}
+.topbar .filter-btn { border-color: transparent; }
+.topbar .filter-btn.active { border-color: #000; }
+.skip:focus { z-index: 11; }
+#shortlist, .card[id] { scroll-margin-top: 150px; }
 </style>
 </head>
 <body class="lang-en"><a class="skip" href="#shortlist"><span class="en" lang="en">Skip to places</span><span class="zh" lang="zh-Hans">跳到景点清单</span></a>
@@ -706,6 +726,7 @@ body{max-width:1240px;padding:28px 36px 64px}a{color:inherit}button{text-align:l
       }
     });
     document.getElementById('result-count').textContent = document.querySelectorAll('.card:not(.hidden)').length + ' / ' + document.querySelectorAll('.card').length;
+    document.getElementById('shortlist').scrollIntoView({ block: 'start' });
   }
 
   function removeImg(img) {
