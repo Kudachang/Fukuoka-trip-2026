@@ -347,6 +347,9 @@ body{max-width:1240px;padding:28px 36px 64px}a{color:inherit}button{text-align:l
   #add-place-dialog { width: min(360px, calc(100% - 32px)); border: 1px solid #000; padding: 20px; }
   #add-place-dialog p { margin: 12px 0; }
   #add-place-dialog button { background: #fff; border: 1px solid #000; padding: 6px 12px; }
+  #place-url { display:block; width:100%; margin:8px 0 12px; padding:8px; border:1px solid #000; font-size:16px; }
+  #added-places { scroll-margin-top:150px; margin-bottom:24px; }
+  #added-cards article { border-top:1px solid #000; padding:12px 0; overflow-wrap:anywhere; }
 </style>
 </head>
 <body class="lang-en"><a class="skip" href="#shortlist"><span class="en" lang="en">Skip to places</span><span class="zh" lang="zh-Hans">跳到景点清单</span></a>
@@ -382,8 +385,13 @@ body{max-width:1240px;padding:28px 36px 64px}a{color:inherit}button{text-align:l
 
   <dialog id="add-place-dialog" aria-labelledby="add-place-title">
     <h2 id="add-place-title"><span class="en">Add a place</span><span class="zh" lang="zh-Hans">添加地点</span></h2>
-    <p><span class="en">Place suggestions aren’t connected yet.</span><span class="zh" lang="zh-Hans">地点建议功能尚未启用。</span></p>
-    <form method="dialog"><button type="submit" autofocus><span class="en">Close</span><span class="zh" lang="zh-Hans">关闭</span></button></form>
+    <form id="add-place-form">
+      <label for="place-url"><span class="en">Google Maps or place link</span><span class="zh" lang="zh-Hans">谷歌地图或地点链接</span></label>
+      <input id="place-url" type="url" placeholder="https://" required maxlength="2048" autofocus>
+      <p id="place-error" role="alert" hidden></p>
+      <button type="submit"><span class="en">Add place</span><span class="zh">添加地点</span></button>
+      <button type="button" onclick="this.closest('dialog').close()"><span class="en">Cancel</span><span class="zh">取消</span></button>
+    </form>
   </dialog>
 
   <header><div class="trip-number" aria-hidden="true">DEC 2026</div>
@@ -400,6 +408,10 @@ body{max-width:1240px;padding:28px 36px 64px}a{color:inherit}button{text-align:l
       <span class="zh">高性价比寿司、福冈地道美食及适合12岁孩子的亲子景点（2大1小）。</span>
     </p>
   </header>
+  <section id="added-places" hidden aria-labelledby="added-title">
+    <h2 class="section-label" id="added-title"><span class="en">Added places</span><span class="zh">已添加地点</span></h2>
+    <div id="added-cards"></div>
+  </section>
 
   <div class="section-label" id="booked-hotels">
     <span class="en">Booked Hotels</span>
@@ -806,6 +818,62 @@ document.querySelectorAll('.filter-btn,.lang-btn').forEach(b => b.setAttribute('
     }
     gallery.after(controls);
   });
+</script>
+<script>
+  {
+    const key = 'fukuoka-added-places';
+    const section = document.getElementById('added-places');
+    const cards = document.getElementById('added-cards');
+    const dialog = document.getElementById('add-place-dialog');
+    const input = document.getElementById('place-url');
+    const error = document.getElementById('place-error');
+    let places = [];
+    try { places = JSON.parse(localStorage.getItem(key) || '[]'); } catch {}
+    function renderPlace(value) {
+      const url = new URL(value);
+      const mapsName = url.pathname.match(/\/maps\/place\/([^/]+)/)?.[1];
+      let name = url.hostname;
+      if (mapsName) {
+        try { name = decodeURIComponent(mapsName.replace(/\+/g, ' ')); } catch {}
+      } else if (url.pathname.startsWith('/maps')) {
+        name = url.searchParams.get('query') || url.searchParams.get('q') || name;
+      }
+      const card = document.createElement('article');
+      const heading = document.createElement('h3');
+      heading.textContent = name;
+      const link = document.createElement('a');
+      link.href = url.href;
+      link.target = '_blank';
+      link.rel = 'noopener noreferrer';
+      link.innerHTML = '<span class="en">Open link ↗</span><span class="zh">打开链接 ↗</span>';
+      card.append(heading, link);
+      cards.prepend(card);
+      section.hidden = false;
+    }
+    places = Array.isArray(places) ? places.filter(value => {
+      try { return ['https:', 'http:'].includes(new URL(value).protocol); } catch { return false; }
+    }) : [];
+    places.forEach(renderPlace);
+    document.getElementById('add-place-form').addEventListener('submit', event => {
+      event.preventDefault();
+      error.hidden = true;
+      try {
+        const url = new URL(input.value.trim());
+        if (!['https:', 'http:'].includes(url.protocol) || url.username || url.password) throw Error();
+        if (!places.includes(url.href)) {
+          localStorage.setItem(key, JSON.stringify([...places, url.href]));
+          places.push(url.href);
+          renderPlace(url.href);
+        }
+        event.currentTarget.reset();
+        dialog.close();
+        section.scrollIntoView();
+      } catch {
+        error.innerHTML = '<span class="en">Couldn’t save this link. Check the URL and browser storage.</span><span class="zh">无法保存，请检查链接和浏览器存储设置。</span>';
+        error.hidden = false;
+      }
+    });
+  }
 </script>
 </body>
 </html>
