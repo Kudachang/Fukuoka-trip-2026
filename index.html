@@ -348,6 +348,8 @@ body{max-width:1240px;padding:28px 36px 64px}a{color:inherit}button{text-align:l
 .trip-food{scroll-margin-top:24px}.trip-food .food-jp,.trip-food .food-address{font-size:13px;color:#555;overflow-wrap:anywhere}.trip-food .food-jp{margin-top:2px}.trip-food .food-photo{margin:16px 0 0}.trip-food .food-photo img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;background:#eee}.trip-food .food-photo img[hidden]{display:none}.trip-food .food-photo figcaption{margin-top:5px;font-size:11px;color:#555}.trip-food .creative-links{margin-top:12px}
 
 .trip-food .food-photo-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:16px}.trip-food .food-photo-pair .food-photo{margin:0;min-width:0}.trip-food .food-photo-pair .food-photo img{aspect-ratio:4/3;object-fit:contain;background:#f5f5f5}.trip-food .food-photo-pair figcaption{line-height:1.35;overflow-wrap:anywhere}
+
+.trip-itinerary{margin:4px 0 40px;scroll-margin-top:24px}.itinerary-days{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}.itinerary-days>div{border-top:1px solid #111;padding-top:12px}.itinerary-days h3{font-size:17px;margin:0 0 7px}.itinerary-days p,.trip-itinerary>p{font-size:14px;margin:0 0 14px}.trip-itinerary>p a{text-underline-offset:3px}@media(max-width:679px){.itinerary-days{grid-template-columns:1fr;gap:6px}}
 </style>
 </head>
 <body class="lang-en"><a class="skip" href="#shortlist"><span class="en" lang="en">Skip to places</span><span class="zh" lang="zh-Hans">跳到景点清单</span></a>
@@ -360,6 +362,7 @@ body{max-width:1240px;padding:28px 36px 64px}a{color:inherit}button{text-align:l
 
     
       <div class="filter-bar">
+      <a class="hotel-tab" href="#itinerary"><span class="en" lang="en">Itinerary</span><span class="zh" lang="zh-Hans">行程</span></a>
       <a class="hotel-tab" href="#booked-hotels"><span class="en">Booked Hotels</span><span class="zh">已预订酒店</span></a>
       <a class="hotel-tab" href="#fukuoka-food-picks"><span class="en" lang="en">Food picks</span><span class="zh" lang="zh-Hans">美食清单</span></a>
       <button type="button" class="filter-btn active" data-filter="all" onclick="filterCards('all', this)">
@@ -396,6 +399,16 @@ body{max-width:1240px;padding:28px 36px 64px}a{color:inherit}button{text-align:l
       <span class="zh">高性价比寿司、福冈地道美食及适合12岁孩子的亲子景点（2大1小）。</span>
     </p>
   </header>
+
+  <section id="itinerary" class="trip-itinerary" aria-labelledby="itinerary-title">
+  <h2 id="itinerary-title" class="section-label"><span class="en" lang="en">Itinerary · Day by day</span><span class="zh" lang="zh-Hans">每日行程</span></h2>
+  <div class="itinerary-days">
+    <div><h3><span class="en" lang="en">Tue, Dec 15</span><span class="zh" lang="zh-Hans">12月15日 · 周二</span></h3><p><span class="en" lang="en">Tenjin and Daimyo: Iwataya, taiyaki, and an optional Christmas market stop.</span><span class="zh" lang="zh-Hans">天神与大名：岩田屋、鲷鱼烧，体力允许再逛圣诞集市。</span></p></div>
+    <div><h3><span class="en" lang="en">Wed, Dec 16</span><span class="zh" lang="zh-Hans">12月16日 · 周三</span></h3><p><span class="en" lang="en">Hakata game shops, then teamLab Forest or Canal City.</span><span class="zh" lang="zh-Hans">博多站游戏店，之后二选一：teamLab 森林或运河城。</span></p></div>
+    <div><h3><span class="en" lang="en">Thu, Dec 17</span><span class="zh" lang="zh-Hans">12月17日 · 周四</span></h3><p><span class="en" lang="en">Beppu for Umi Jigoku and an onsen if timing works. Otherwise, keep it flexible in Fukuoka.</span><span class="zh" lang="zh-Hans">时间允许就去别府看海地狱、泡温泉；不然留在福冈轻松走走。</span></p></div>
+  </div>
+  <p><a href="https://docs.google.com/document/d/1BSX9viT7SCUYJ4C04kCOmQfssKNqsYsEjvHU-LNLQsc/edit" target="_blank" rel="noopener noreferrer"><span class="en" lang="en">Editable Google Doc (Google access required) ↗</span><span class="zh" lang="zh-Hans">可编辑的 Google 文档（需有访问权限）↗</span></a></p>
+</section>
 
   <div class="section-label" id="booked-hotels">
     <span class="en">Booked Hotels</span>
